@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Four project cards (shown two per row) and the strip that heads them.
+ * Four project cards, shown two per row.
  * Every fact here comes from the project's own README.
  */
 const { Doc } = require('../lib/type.cjs');
@@ -68,16 +68,6 @@ function card(p, i) {
   return doc.render({ width: W, height: H, body: s, title: `${p.name}, ${p.kind.toLowerCase()}${p.flagship ? ' (flagship)' : ''}: ${p.desc} Built with ${p.stack.join(', ')}.` });
 }
 
-function header() {
-  const doc = new Doc();
-  const H = 58;
-  let s = K.sheet(doc, 720, H, { id: 'ph', glow: 2, stars: false });
-  s += K.label(doc, 'Selected projects', { x: 44, y: 34, size: 10, fill: C.accent, tracking: 0.14 }).svg;
-  s += K.sparkle(32, 30.5, 4, C.accent, 0, true);
-  s += K.label(doc, '4 of my builds · the rest are pinned below', { x: 676, y: 34, size: 9, anchor: 'end', fill: C.ink3 }).svg;
-  return doc.render({ width: 720, height: H, body: s, title: 'Selected projects: four of my builds; the rest are pinned below.' });
-}
-
-const out = { 'projects/header.svg': header };
+const out = {};
 PROJECTS.forEach((p, i) => { out[`projects/${p.file}.svg`] = () => card(p, i); });
 module.exports = out;

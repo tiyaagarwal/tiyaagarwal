@@ -21,8 +21,6 @@ I like understanding how systems work, then building something from it: RAG pipe
 - **Honours:** [AWS Certified Cloud Practitioner](https://drive.google.com/file/d/1ZSJcxvVO5Bg37aad1EThba0a2_0mTf53/view?usp=sharing) · 200+ DSA problems on [LeetCode](https://leetcode.com/u/tiyaagarwal04/) · 4+ hackathons · Core Member, IEEE Computer Society
 - **Exploring:** federated learning, distributed systems, generative AI and scalable backends
 
-<img src="./assets/projects/header.svg" width="100%" alt="Selected projects: four of my builds; the rest are pinned below.">
-
 <p>
   <a href="https://github.com/tiyaagarwal/RootPilot"><img src="./assets/projects/rootpilot.svg" width="49.3%" alt="RootPilot, AIOps observability (flagship): live telemetry over RabbitMQ, rolling Z-score anomaly detection, and a Gemini copilot that answers root-cause questions. Built with Java, Spring Boot, RabbitMQ, Redis and Gemini."></a>
   <a href="https://github.com/tiyaagarwal/MockMate"><img src="./assets/projects/mockmate.svg" width="49.3%" alt="MockMate, AI mock interviews: Gemini writes role-specific questions, candidates record video answers in the browser, and Vertex AI transcribes and scores them. Built with FastAPI, React, MongoDB, Vertex AI and AWS S3."></a>
