@@ -42,14 +42,10 @@ function tag({ text, icon, iconSide = 'left', variant = 'plain', h = 44 }) {
 }
 
 module.exports = {
-  'btn/explore.svg': () => tag({ text: 'Read the plates', icon: 'arrowDown', iconSide: 'right', variant: 'glow' }),
-  'btn/contact.svg': () => tag({ text: 'Get in touch', icon: 'arrowRight', iconSide: 'right' }),
+  'btn/portfolio.svg': () => tag({ text: 'Portfolio', icon: 'arrowUpRight', iconSide: 'right', variant: 'glow' }),
   'btn/linkedin.svg': () => tag({ text: 'LinkedIn', icon: 'linkedin', variant: 'social' }),
   'btn/email.svg': () => tag({ text: 'Email', icon: 'mail', variant: 'social' }),
-  'btn/portfolio.svg': () => tag({ text: 'Portfolio', icon: 'globe', variant: 'social' }),
   'btn/resume.svg': () => tag({ text: 'Résumé', icon: 'file', variant: 'social' }),
-  'btn/github.svg': () => tag({ text: 'GitHub', icon: 'github', variant: 'social' }),
   'btn/leetcode.svg': () => tag({ text: 'LeetCode', icon: 'leetcode', variant: 'social' }),
-  'btn/top.svg': () => tag({ text: 'Back to cover', icon: 'arrowUp', iconSide: 'right' }),
 };
 void fx;

@@ -1,20 +1,22 @@
 # README artwork
 
-Every image in `../assets` is generated. The profile is laid out as a notebook
-in an "aurora night" style: deep plum sheets lit by soft lilac, rose and peach
-glows, a gradient name, a serif for display and mono for labels, with projects
-drawn as plates. It is deliberately a different design from the portfolio site.
+Every image in `../assets` is generated, in an "aurora night" style: deep plum
+cards lit by soft lilac, rose and peach glows, a gradient name, a serif for
+display and mono for labels. It is deliberately a different design from the
+portfolio site. The README stays short (a banner, a few lines of text, four
+project cards, a toolkit strip and an activity strip); the portfolio holds the
+long version.
 
 GitHub serves README images under a strict content policy (no web fonts, no
-scripts), so each sheet is an SVG with text drawn as outlines and motion done in
+scripts), so each panel is an SVG with text drawn as outlines and motion done in
 CSS/SMIL inside the file. All motion stops under `prefers-reduced-motion`.
 
 | File | What it does |
 | --- | --- |
 | `build-assets.cjs` | Builds every panel and button, and `glyphs.json`. |
-| `panels/*.cjs` | One module per sheet. Copy lives here: edit text, then rebuild. |
+| `panels/*.cjs` | Banner, link pills, project cards, toolkit. Copy lives here: edit text, then rebuild. |
 | `lib/type.cjs` | Shapes text with fontkit (kerning included) and emits glyph outlines once per file. |
-| `lib/kit.cjs` | Design tokens (colour, type, motion) and drawing primitives: sheet, stamp, boxes, arrows, chips. |
+| `lib/kit.cjs` | Design tokens (colour, type, motion) and drawing primitives: sheet, stamp, sparkles, chips. |
 | `activity.cjs` | Renders `assets/activity.svg` from the GitHub API. No dependencies; runs daily in Actions. |
 | `glyphs.json` | Glyph outlines used by `activity.cjs` (from Fraunces, Geist and JetBrains Mono, SIL OFL 1.1). |
 
@@ -37,7 +39,7 @@ node scripts/build-assets.cjs          # everything
 node scripts/build-assets.cjs projects # only files whose name contains "projects"
 ```
 
-## Refreshing the activity card by hand
+## Refreshing the activity strip by hand
 
 ```sh
 GITHUB_TOKEN=$(gh auth token) node scripts/activity.cjs

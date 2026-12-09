@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const OUT = path.join(__dirname, '..', 'assets');
-const PANELS = ['hero', 'buttons', 'about', 'experience', 'projects', 'skills', 'achievements', 'contact'];
+const PANELS = ['hero', 'buttons', 'cards', 'stack'];
 const only = process.argv.slice(2);
 
 let n = 0;

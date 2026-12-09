@@ -26,7 +26,7 @@ const QUERY = `query($login: String!) {
   user(login: $login) {
     contributionsCollection {
       contributionCalendar {
-        weeks { contributionDays { date contributionCount contributionLevel } }
+        weeks { contributionDays { date contributionCount } }
       }
     }
     repositories(ownerAffiliations: OWNER, privacy: PUBLIC, isFork: false, first: 100) {
@@ -69,11 +69,6 @@ function summarise(json) {
   return { weeks, total, activeDays, repos: user.repositories.totalCount, langs: top };
 }
 
-const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
-// night ramp: empty squares are faint outlines, then violet warming to peach
-const RAMP = ['none', '#3E2F66', '#7458CC', '#C68DF2', '#FFAE8E'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 function render(s) {
   const cache = JSON.parse(fs.readFileSync(path.join(__dirname, 'glyphs.json'), 'utf8'));
   const faces = { serif: new CachedFace('f', cache.serif), regular: new CachedFace('r', cache.regular), mono: new CachedFace('j', cache.mono) };
@@ -82,7 +77,7 @@ function render(s) {
 
   const doc = new Doc();
   const W = 720;
-  const X = 48;
+  const X = 44;
   const R = W - X;
   doc.css.push(K.MOTION_CSS);
   // swatches for the language bar: two colours, then patterns
@@ -93,82 +88,45 @@ function render(s) {
   );
   const SW = [C.accent, C.lilac, 'url(#lp1)', 'url(#lp2)', 'url(#lp3)'];
 
-  let body = K.opener(doc, { y: 124, mark: '§6', title: 'Activity' });
-  body += K.label(doc, 'Live from GitHub · redrawn daily', { x: R, y: 118, size: 9, anchor: 'end', fill: C.ink2 }).svg;
+  // The contribution calendar itself is left out: GitHub shows it right under the README.
+  let body = K.label(doc, 'GitHub activity · last 12 months', { x: X, y: 40, size: 10, fill: C.accent, tracking: 0.14 }).svg;
+  body += K.label(doc, 'Live · redrawn daily', { x: R, y: 40, size: 9, anchor: 'end', fill: C.ink3 }).svg;
+  body += `<line x1="${X}" y1="51" x2="${R}" y2="51" stroke="${K.ruleGrad(doc, X, R)}" stroke-width=".8" opacity=".7"/>`;
 
   // the three counts
   const fmt = (n) => n.toLocaleString('en-US');
-  const stats = [[fmt(s.total), 'contributions, last 12 months'], [String(s.activeDays), 'active days'], [String(s.repos), 'public repositories']];
+  const stats = [[fmt(s.total), 'contributions'], [String(s.activeDays), 'active days'], [String(s.repos), 'public repos']];
   stats.forEach(([n, l], i) => {
-    const x = X + i * 208;
-    body += doc.text(n, { x: x - 1, y: 200, size: 40, face: faces.serif, fill: i ? C.ink : C.accent, tracking: -0.025 }).svg;
-    body += K.label(doc, l, { x, y: 222, size: 9 }).svg;
+    const x = X + i * 112;
+    body += doc.text(n, { x: x - 1, y: 104, size: 32, face: faces.serif, fill: i ? C.ink : C.accent, tracking: -0.025 }).svg;
+    body += K.label(doc, l, { x, y: 124, size: 8.5 }).svg;
   });
 
-  // calendar on graph paper
-  const GY = 270;
-  const cols = s.weeks.length;
-  const pitch = (R - X) / cols;
-  const cell = pitch - 2.6;
-  let lastLabel = -10;
-  let cells = '';
-  s.weeks.forEach((w, ci) => {
-    const x = X + ci * pitch;
-    const first = w.contributionDays.find((d) => d.date.endsWith('-01'));
-    if (first && ci - lastLabel > 3 && ci < cols - 2) {
-      body += K.label(doc, MONTHS[Number(first.date.slice(5, 7)) - 1], { x, y: GY - 12, size: 8.5 }).svg;
-      lastLabel = ci;
-    }
-    w.contributionDays.forEach((d) => {
-      const row = new Date(`${d.date}T00:00:00Z`).getUTCDay();
-      const lv = LEVEL[d.contributionLevel] || 0;
-      cells += lv
-        ? `<rect x="${fx(x)}" y="${fx(GY + row * pitch)}" width="${fx(cell)}" height="${fx(cell)}" fill="${RAMP[lv]}"/>`
-        : `<rect x="${fx(x + 0.4)}" y="${fx(GY + row * pitch + 0.4)}" width="${fx(cell - 0.8)}" height="${fx(cell - 0.8)}" stroke="${C.ink4}" stroke-width=".7"/>`;
-    });
-  });
-  body += `<g class="fi">${cells}</g>`;
-  // today, circled by hand
-  const lastWeek = s.weeks[cols - 1].contributionDays;
-  const today = lastWeek[lastWeek.length - 1];
-  const tr = new Date(`${today.date}T00:00:00Z`).getUTCDay();
-  const tx = X + (cols - 1) * pitch + cell / 2, ty = GY + tr * pitch + cell / 2;
-  body += `<ellipse cx="${fx(tx)}" cy="${fx(ty)}" rx="${fx(cell)}" ry="${fx(cell * 0.92)}" stroke="${C.accent}" stroke-width="1.2" transform="rotate(-12 ${fx(tx)} ${fx(ty)})"/>`;
-
-  // legend
-  const ly = GY + 7 * pitch + 14;
-  body += K.label(doc, 'Each square is a day · today circled', { x: X, y: ly + cell - 1, size: 8 }).svg;
-  let lx = R - 5 * (cell + 4) - 30;
-  body += K.label(doc, 'less', { x: lx - 8, y: ly + cell - 1, size: 8, anchor: 'end' }).svg;
-  RAMP.forEach((c, i) => {
-    body += i
-      ? `<rect x="${fx(lx)}" y="${fx(ly)}" width="${fx(cell)}" height="${fx(cell)}" fill="${c}"/>`
-      : `<rect x="${fx(lx + 0.4)}" y="${fx(ly + 0.4)}" width="${fx(cell - 0.8)}" height="${fx(cell - 0.8)}" stroke="${C.ink4}" stroke-width=".7"/>`;
-    lx += cell + 4;
-  });
-  body += K.label(doc, 'more', { x: lx + 4, y: ly + cell - 1, size: 8 }).svg;
-
-  // languages by code volume, as a printed bar
-  const by = ly + 64;
-  body += K.label(doc, 'Languages · share of code in public repositories', { x: X, y: by - 12, size: 9, fill: C.ink }).svg;
-  let bx = X;
-  const bw = R - X;
+  // languages by code volume, as a thin bar with a key
+  const LX = 404;
+  const bw = R - LX;
+  body += K.label(doc, 'Languages · share of code', { x: LX, y: 76, size: 8.5, fill: C.ink2 }).svg;
+  let bx = LX;
   s.langs.forEach((l, i) => {
-    const w = Math.max(2, bw * l.share - 3);
-    body += `<rect class="grow" style="animation-delay:${fx(0.2 + i * 0.1)}s" x="${fx(bx)}" y="${by}" width="${fx(w)}" height="14" fill="${SW[i]}" stroke="${C.ink}" stroke-width=".8"/>`;
+    const w = Math.max(2, bw * l.share - 2);
+    body += `<rect class="grow" style="animation-delay:${fx(0.2 + i * 0.1)}s" x="${fx(bx)}" y="86" width="${fx(w)}" height="10" rx="2" fill="${SW[i]}" stroke="${C.ink}" stroke-width=".7"/>`;
     bx += bw * l.share;
   });
-  let kx = X;
+  let kx = LX, ky = 120;
   s.langs.forEach((l, i) => {
-    body += `<rect x="${fx(kx)}" y="${by + 32}" width="12" height="12" fill="${SW[i]}" stroke="${C.ink}" stroke-width=".8"/>`;
-    const t = doc.text(l.name, { x: kx + 19, y: by + 43, size: 13.5, face: faces.regular, fill: C.ink });
-    const p = K.label(doc, `${Math.round(l.share * 100)}%`, { x: kx + 25 + t.width, y: by + 43, size: 9 });
-    body += t.svg + p.svg;
-    kx += 25 + t.width + p.width + 26;
+    const tw = doc.measure(faces.regular, l.name, 12);
+    const pct = `${Math.round(l.share * 100)}%`;
+    const pw = doc.measure(faces.mono, pct, 8.5, 0.1);
+    const itemW = 16 + tw + 5 + pw;
+    if (kx > LX && kx + itemW > R) { kx = LX; ky += 20; }
+    body += `<rect x="${fx(kx)}" y="${ky - 9}" width="10" height="10" rx="2" fill="${SW[i]}" stroke="${C.ink}" stroke-width=".7"/>`;
+    body += doc.text(l.name, { x: kx + 16, y: ky, size: 12, face: faces.regular, fill: C.ink }).svg;
+    body += K.label(doc, pct, { x: kx + 21 + tw, y: ky, size: 8.5 }).svg;
+    kx += itemW + 16;
   });
 
-  const H = by + 98;
-  const sheet = K.sheet(doc, W, H, { head: 'Tiya Agarwal — engineering notebook', section: '§6 · Activity', folio: '6', id: 'ac' });
+  const H = Math.max(156, ky + 34);
+  const sheet = K.sheet(doc, W, H, { id: 'ac', glow: 0 });
   return doc.render({
     width: W, height: H, body: sheet + body,
     title: `GitHub activity, redrawn daily: ${fmt(s.total)} contributions in the last 12 months, ${s.activeDays} active days, ${s.repos} public repositories. Languages by share of code: ${s.langs.map((l) => `${l.name} ${Math.round(l.share * 100)}%`).join(', ')}.`,

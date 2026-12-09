@@ -2,7 +2,7 @@
 /**
  * Design system for the profile README: "aurora night".
  * Deep plum sheets lit by soft lilac, rose and peach glows; lavender-white
- * linework; a serif for display and mono for labels; projects drawn as plates.
+ * linework; a serif for display and mono for labels.
  * Deliberately unlike the portfolio site (neutral black, electric blue, sans).
  */
 const { Face, fx } = require('./type.cjs');
@@ -174,21 +174,6 @@ function sheet(doc, W, H, { head = '', section = '', folio = '', id = 's', pad =
   return s;
 }
 
-/** "§ 2" + title, the section opener used on every sheet */
-function opener(doc, { x = 48, y, mark, title, size = 46, sub }) {
-  const f = faces();
-  let s = doc.text(mark, { x, y: y - size * 0.62, size: 15, face: f.serif, fill: C.accent }).svg;
-  const t = serif(doc, title, { x: x + 26, y, size, tracking: -0.025 });
-  s += t.svg;
-  if (sub) s += label(doc, sub, { x: x + 28 + t.width + 14, y: y - 4, size: 10 }).svg;
-  return s;
-}
-
-/** dotted leader between two x positions on a baseline */
-function leader(x1, x2, y, color = C.ink4) {
-  return x2 > x1 + 6 ? `<line x1="${fx(x1)}" y1="${fx(y)}" x2="${fx(x2)}" y2="${fx(y)}" stroke="${color}" stroke-width="1.3" stroke-dasharray="0 5" stroke-linecap="round"/>` : '';
-}
-
 /** mono chip: soft pill with a hairline */
 function chip(doc, str, { x, y, size = 10.5, h = 22, color = C.ink2, stroke = C.ink4, fill = C.bg2, padX = 8 } = {}) {
   const f = faces();
@@ -209,34 +194,7 @@ function chips(doc, labels, { x, y, maxW, gap = 6, rowGap = 6, ...o }) {
   return { svg, height: h };
 }
 
-/* ---------- drawing primitives ---------- */
-/** hatch pattern for offset shadows and "baseline" fills */
-function hatch(doc, id = 'ht', color = C.ink3, gap = 4, op = 0.45) {
-  doc.defs.push(`<pattern id="${id}" width="${gap}" height="${gap}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="${gap}" stroke="${color}" stroke-width=".9" stroke-opacity="${op}"/></pattern>`);
-  return `url(#${id})`;
-}
-/** a rounded box with a hatched offset shadow and a mono label */
-function box(doc, x, y, w, h, text, { hot = false, hatchId = 'ht', size = 10.5, sub } = {}) {
-  const f = faces();
-  let s = `<rect x="${fx(x + 4)}" y="${fx(y + 4)}" width="${fx(w)}" height="${fx(h)}" rx="7" fill="url(#${hatchId})"/>`;
-  s += `<rect x="${fx(x)}" y="${fx(y)}" width="${fx(w)}" height="${fx(h)}" rx="7" fill="${hot ? C.accentSoft : C.bg2}" stroke="${hot ? C.accent : C.ink2}" stroke-width="1.1"/>`;
-  const ty = sub ? y + h / 2 - 1 : y + h / 2 + size * 0.36;
-  s += doc.text(text, { x: x + w / 2, y: ty, size, face: f.mono, fill: hot ? C.accent : C.ink, anchor: 'middle', tracking: 0.02 }).svg;
-  if (sub) s += doc.text(sub, { x: x + w / 2, y: ty + 13, size: 9, face: f.mono, fill: C.ink3, anchor: 'middle' }).svg;
-  return s;
-}
-/** straight arrow with a small open head */
-function arrow(x1, y1, x2, y2, { color = C.ink2, sw = 1.1, head = 6, dash = '', cls = '' } = {}) {
-  const a = Math.atan2(y2 - y1, x2 - x1);
-  const hx1 = x2 - head * Math.cos(a - 0.45), hy1 = y2 - head * Math.sin(a - 0.45);
-  const hx2 = x2 - head * Math.cos(a + 0.45), hy2 = y2 - head * Math.sin(a + 0.45);
-  return `<path${cls ? ` class="${cls}"` : ''} d="M${fx(x1)} ${fx(y1)}L${fx(x2)} ${fx(y2)}" stroke="${color}" stroke-width="${sw}"${dash ? ` stroke-dasharray="${dash}"` : ''}${cls === 'draw' ? ' pathLength="1"' : ''}/><path d="M${fx(hx1)} ${fx(hy1)}L${fx(x2)} ${fx(y2)}L${fx(hx2)} ${fx(hy2)}" stroke="${color}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-}
-/** numbered peach callout */
-function callout(doc, n, x, y, r = 8.5) {
-  return `<circle cx="${fx(x)}" cy="${fx(y)}" r="${r}" fill="${C.bg}" stroke="${C.accent}" stroke-width="1.1"/>` +
-    doc.text(String(n), { x, y: y + r * 0.42, size: r * 1.25, face: faces().serif, fill: C.accent, anchor: 'middle' }).svg;
-}
+/* ---------- seals ---------- */
 /** text set on a circle (for stamps and seals) */
 function circleText(doc, str, { cx, cy, r, size = 10, face, fill = C.accent, tracking = 0.18, start = -90 }) {
   const fc = face || faces().mono;
@@ -262,18 +220,4 @@ function stamp(doc, { cx, cy, r = 58, text, center, color = C.accent, rotate = -
   const txt = circleText(doc, text, { cx, cy, r: r - 14.5, size: 9.5, fill: color });
   return `<g transform="rotate(${rotate} ${cx} ${cy})" filter="url(#${id}w)" opacity=".95">${ring}<g${spin ? ' class="spin"' : ''}>${txt}</g>${center || ''}</g>`;
 }
-/** a packet travelling along a path (SMIL, hidden with reduced motion) */
-function packet(pathId, { dur = 3, begin = 0, color = C.accent, r = 2.6 } = {}) {
-  return `<g class="motion"><circle r="${r}" fill="${color}" opacity="0"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite"><mpath href="#${pathId}"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.9;1" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></circle></g>`;
-}
-/** horizontal ruler with ticks, used for scales */
-function ruler(x, y, w, ticks = 10, color = C.ink3) {
-  let s = `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${color}" stroke-width=".9"/>`;
-  for (let i = 0; i <= ticks; i++) {
-    const tx = x + (w * i) / ticks;
-    s += `<line x1="${fx(tx)}" y1="${y}" x2="${fx(tx)}" y2="${y - (i % 5 === 0 ? 7 : 4)}" stroke="${color}" stroke-width=".9"/>`;
-  }
-  return s;
-}
-
-module.exports = { C, M, faces, setFaces, MOTION_CSS, ICONS, icon, label, serif, body, auroraGrad, ruleGrad, gradientText, sparkle, sheet, opener, leader, chip, chips, hatch, box, arrow, callout, circleText, stamp, packet, ruler };
+module.exports = { C, M, faces, setFaces, MOTION_CSS, ICONS, icon, label, serif, body, auroraGrad, ruleGrad, gradientText, sparkle, sheet, chip, chips, circleText, stamp };
