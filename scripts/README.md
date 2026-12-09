@@ -3,7 +3,7 @@
 Every image in `../assets` is generated, in an "aurora night" style: deep plum
 cards lit by soft lilac, rose and peach glows, a gradient name, a serif for
 display and mono for labels. It is deliberately a different design from the
-portfolio site. The README stays short (a banner, a few lines of text, four
+portfolio site. The README stays short (a banner, a few lines of text, five
 project cards, a toolkit strip and an activity strip); the portfolio holds the
 long version.
 

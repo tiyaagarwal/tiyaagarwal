@@ -15,18 +15,23 @@
   <a href="https://leetcode.com/u/tiyaagarwal04/"><img src="./assets/btn/leetcode.svg" height="38" alt="LeetCode"></a>
 </p>
 
-I like understanding how systems work, then building something from it: RAG pipelines, LLM-integrated tools, AIOps platforms and REST APIs. I study B.Tech CS at VIT Vellore (class of 2027) and I'm looking for SWE, AI/ML, full-stack and backend roles.
+I like understanding how systems work, then building something from it: RAG pipelines, LLM-integrated tools, AIOps platforms and REST APIs. I study B.Tech CS at VIT Vellore (class of 2027) and I'm looking for SWE, AI/ML, full-stack and backend roles. The long version, with case studies and a few hidden secrets, is on my [portfolio](https://tiya-agarwal-portfolio.vercel.app/).
 
 - **Experience:** Software Engineering Intern, DeepFold Technologies, May–Jul 2026 ([certificate](https://drive.google.com/file/d/1iYANGt7r8ne3XQdnZ9NggTY_eQ5d2TKq/view?usp=sharing)) · Software & IT Solutions Intern, Elegant Soft Solutions, May–Jul 2025 ([certificate](https://drive.google.com/file/d/14zZDtjak2C6_5LymgmwvTx_McmK1EKZ7/view?usp=sharing))
+- **Research:** CBWA, class-balance-aware federated learning for pediatric brain tumor MRI; journal manuscript submitted to *Results in Engineering* ([code](https://github.com/tiyaagarwal/cbwa-aggregation))
+- **Open source:** pull requests to [online-ml/river](https://github.com/online-ml/river/pull/1989) and [sammchardy/python-binance](https://github.com/sammchardy/python-binance/pull/1695), both in review
 - **Honours:** [AWS Certified Cloud Practitioner](https://drive.google.com/file/d/1ZSJcxvVO5Bg37aad1EThba0a2_0mTf53/view?usp=sharing) · 200+ DSA problems on [LeetCode](https://leetcode.com/u/tiyaagarwal04/) · 4+ hackathons · Core Member, IEEE Computer Society
 - **Exploring:** federated learning, distributed systems, generative AI and scalable backends
 
 <p>
-  <a href="https://github.com/tiyaagarwal/RootPilot"><img src="./assets/projects/rootpilot.svg" width="49.3%" alt="RootPilot, AIOps observability (flagship): live telemetry over RabbitMQ, rolling Z-score anomaly detection, and a Gemini copilot that answers root-cause questions. Built with Java, Spring Boot, RabbitMQ, Redis and Gemini."></a>
+  <a href="https://github.com/tiyaagarwal/cbwa-aggregation"><img src="./assets/projects/fedcb.svg" width="100%" alt="FedCB-PedBrain, federated learning research (journal manuscript submitted): CBWA is a federated aggregation rule that weights each hospital by a dampened data volume and by how well it handles every tumor type. Trained on real MRI from 16 hospitals, it beat FedAvg on tumor segmentation at all 16: in-network Dice 0.769 against 0.661 for FedAvg, across 1,091 patients from 18 hospitals. Built with Python, PyTorch and an I3D model."></a>
+  <a href="https://github.com/tiyaagarwal/RootPilot"><img src="./assets/projects/rootpilot.svg" width="49.3%" alt="RootPilot, AIOps observability (live demo): live telemetry over RabbitMQ, rolling Z-score anomaly detection, and a Gemini copilot that answers root-cause questions. Built with Java, Spring Boot, RabbitMQ, Redis and Gemini."></a>
+  <a href="https://github.com/tiyaagarwal/raglean"><img src="./assets/projects/raglean.svg" width="49.3%" alt="RAGLean, RAG infrastructure: semantic cache, complexity-based routing and context compression for RAG; 91% lower cost on a 27-query benchmark against a simulated provider. Built with Python, FastAPI, FAISS and scikit-learn."></a>
   <a href="https://github.com/tiyaagarwal/MockMate"><img src="./assets/projects/mockmate.svg" width="49.3%" alt="MockMate, AI mock interviews: Gemini writes role-specific questions, candidates record video answers in the browser, and Vertex AI transcribes and scores them. Built with FastAPI, React, MongoDB, Vertex AI and AWS S3."></a>
-  <a href="https://github.com/tiyaagarwal/raglean"><img src="./assets/projects/raglean.svg" width="49.3%" alt="raglean, RAG infrastructure: semantic cache, complexity-based routing and context compression for RAG; 91% lower cost on a 27-query benchmark against a simulated provider. Built with Python, FastAPI, FAISS and scikit-learn."></a>
-  <a href="https://github.com/tiyaagarwal/Anemia-Sense"><img src="./assets/projects/anemia-sense.svg" width="49.3%" alt="Anemia-Sense, explainable ML: classifies anemia type from a CBC panel across 9 diagnostic classes, with a SHAP explanation for every prediction. Built with Python, scikit-learn, SHAP and Flask."></a>
+  <a href="https://github.com/tiyaagarwal/notevault-vapt-assessment"><img src="./assets/projects/notevault.svg" width="49.3%" alt="NoteVault, penetration test: a black-box pentest of a deliberately vulnerable app I built, with 10 findings documented with PoCs and CVSS scores, then fixed and verified by a scripted retest. Built with Node.js, Express, Burp Suite and CVSS 3.1."></a>
 </p>
+
+[RootPilot live demo](https://rootpilot-frontend.vercel.app) · [NoteVault pentest report](https://github.com/tiyaagarwal/notevault-vapt-assessment/blob/main/report/VAPT_Report.md) · [Every project, with case studies](https://tiya-agarwal-portfolio.vercel.app/#projects)
 
 <img src="./assets/stack.svg" width="100%" alt="Toolkit. Languages: Python, TypeScript, Java, JavaScript, SQL. AI/ML: Gemini, LangChain, scikit-learn, FAISS. Web and backend: React, Spring Boot, FastAPI, Node.js, Express. Data and infra: PostgreSQL, MongoDB, Redis, RabbitMQ, AWS, Docker. Security: Burp Suite, Postman.">
 
