@@ -27,9 +27,9 @@ const PROJECTS = [
     stack: ['Python', 'FastAPI', 'FAISS', 'scikit-learn'],
   },
   {
-    file: 'mockmate', name: 'MockMate', kind: 'AI mock interviews',
-    desc: 'Gemini writes role-specific questions, candidates record video answers in the browser, and Vertex AI transcribes and scores them.',
-    stack: ['FastAPI', 'React', 'MongoDB', 'Vertex AI', 'AWS S3'],
+    file: 'dagcache', name: 'dagcache', kind: 'Build systems', tag: 'in progress',
+    desc: 'Bazel-style task runner: Merkle-fingerprinted DAG, content-addressed cache, parallel scheduler and sandboxed runs that catch stray outputs.',
+    stack: ['Python', 'Merkle DAG', 'SHA-256', 'Hypothesis'],
   },
   {
     file: 'notevault', name: 'NoteVault', kind: 'Penetration test',
