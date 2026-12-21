@@ -17,7 +17,7 @@ const FLAGSHIP = {
 
 const PROJECTS = [
   {
-    file: 'rootpilot', name: 'RootPilot', kind: 'AIOps observability', tag: 'live demo',
+    file: 'rootpilot', name: 'RootPilot', kind: 'AIOps observability',
     desc: 'Live telemetry over RabbitMQ, rolling Z-score anomaly detection, and a Gemini copilot that answers root-cause questions.',
     stack: ['Java', 'Spring Boot', 'RabbitMQ', 'Redis', 'Gemini'],
   },
