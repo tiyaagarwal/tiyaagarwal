@@ -15,7 +15,7 @@
   <a href="https://leetcode.com/u/tiyaagarwal04/"><img src="./assets/btn/leetcode.svg" height="38" alt="LeetCode"></a>
 </p>
 
-I like understanding how systems work, then building something from it: RAG pipelines, LLM-integrated tools, AIOps platforms and REST APIs. I study B.Tech CS at VIT Vellore (class of 2027) and I'm looking for SWE, AI/ML, full-stack and backend roles. The long version, with case studies and a few hidden secrets, is on my [portfolio](https://tiya-agarwal-portfolio.vercel.app/).
+I like understanding how systems work, then building something from it: RAG pipelines, LLM-integrated tools, AIOps platforms and REST APIs. I study B.Tech CS at VIT Vellore (class of 2027) and I'm looking for SWE, AI/ML, full-stack and backend roles. The long version is on my [portfolio](https://tiya-agarwal-portfolio.vercel.app/).
 
 - **Experience:** Software Engineering Intern, DeepFold Technologies, May–Jul 2026 ([certificate](https://drive.google.com/file/d/1iYANGt7r8ne3XQdnZ9NggTY_eQ5d2TKq/view?usp=sharing)) · Software & IT Solutions Intern, Elegant Soft Solutions, May–Jul 2025 ([certificate](https://drive.google.com/file/d/14zZDtjak2C6_5LymgmwvTx_McmK1EKZ7/view?usp=sharing))
 - **Research:** CBWA, class-balance-aware federated learning for pediatric brain tumor MRI; journal manuscript submitted to *Results in Engineering* ([code](https://github.com/tiyaagarwal/cbwa-aggregation))
