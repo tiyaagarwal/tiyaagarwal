@@ -27,9 +27,9 @@ const PROJECTS = [
     stack: ['Python', 'FastAPI', 'FAISS', 'scikit-learn'],
   },
   {
-    file: 'dagcache', name: 'dagcache', kind: 'Build systems', tag: 'in progress',
-    desc: 'Bazel-style task runner: Merkle-fingerprinted DAG, content-addressed cache, parallel scheduler and sandboxed runs that catch stray outputs.',
-    stack: ['Python', 'Merkle DAG', 'SHA-256', 'Hypothesis'],
+    file: 'raftreplay', name: 'raftreplay', kind: 'Distributed systems', tag: 'live demo',
+    desc: 'Raft in TypeScript, tested by a seeded simulator that crashes nodes and cuts the network: 10,000 of 10,000 fuzz seeds pass, and failures replay exactly.',
+    stack: ['TypeScript', 'Node.js', 'Raft', 'Fuzz testing'],
   },
   {
     file: 'notevault', name: 'NoteVault', kind: 'Penetration test',
